@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>c00lgui Reborn Rc7</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        background: #000;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+    .panel {
+        width: 820px;
+        border: 5px solid #ff0000;
+        background: #0a0a0a;
+        overflow: hidden;
+    }
+    .header {
+        background: #000;
+        padding: 12px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        border-bottom: 4px solid #ff0000;
+        color: #fff;
+    }
+    .nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-bottom: 4px solid #ff0000;
+    }
+    .nav div {
+        padding: 16px;
+        text-align: center;
+        font-size: 36px;
+        cursor: pointer;
+        background: #111;
+        color: #fff;
+    }
+    .nav div:hover { background: #222; }
+
+    .content {
+        padding: 10px;
+        background: #000;
+        min-height: 420px;
+    }
+
+    .section {
+        background: #111;
+        border: 3px solid #ff0000;
+        padding: 10px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: #fff;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+
+    .item {
+        background: #000;
+        border: 3px solid #ff0000;
+        padding: 14px;
+        text-align: center;
+        cursor: pointer;
+        font-size: 15px;
+        transition: 0.2s;
+        color: #fff;
+    }
+    .item:hover {
+        background: #1f1f1f;
+        transform: scale(1.03);
+    }
+
+    .close {
+        background: #000;
+        padding: 16px;
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+        border-top: 4px solid #ff0000;
+        cursor: pointer;
+        color: #fff;
+    }
+    .close:hover { background: #300000; }
+
+    .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="panel">
+    <div class="header">c00lgui Reborn Rc7 by v3rx</div>
+    
+    <div class="nav">
+        <div onclick="prevPage()">&lt;</div>
+        <div onclick="nextPage()">&gt;</div>
+    </div>
+
+    <!-- Página 1: MOVIMIENTO -->
+    <div id="page1" class="content page">
+        <div class="section">MOVIMIENTO</div>
+        <div class="grid">
+            <button class="item" onclick="setSpeed(50)">Velocidad</button>
+            <button class="item" onclick="toggleFly()">Fly</button>
+            <button class="item" onclick="teleportToMouse()">TP</button>
+            <button class="item" onclick="superJump()">Super Salto</button>
+            <button class="item" onclick="toggleNoclip()">Noclip</button>
+            <button class="item" onclick="resetGravity()">Gravedad</button>
+        </div>
+    </div>
+
+    <!-- Página 2: PERSONAJE -->
+    <div id="page2" class="content page hidden">
+        <div class="section">PERSONAJE</div>
+        <div class="grid">
+            <button class="item" onclick="heal()">Curarse</button>
+            <button class="item" onclick="bigHead()">Cabeza Grande</button>
+            <button class="item" onclick="smallHead()">Cabeza Pequeña</button>
+            <button class="item" onclick="giveSword()">Espada</button>
+            <button class="item" onclick="toggleInvisible()">Invisible</button>
+            <button class="item" onclick="ragdoll()">Ragdoll</button>
+        </div>
+    </div>
+
+    <div class="close" onclick="window.close()">Close</div>
+</div>
+
+<script>
+// ====================== VARIABLES ======================
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+
+let isFlying = false;
+let isNoclip = false;
+let isInvisible = false;
+
+// ====================== NAVEGACIÓN ======================
+function showPage() {
+    pages.forEach(p => p.classList.add("hidden"));
+    pages[currentPage].classList.remove("hidden");
+}
+
+function nextPage() {
+    currentPage = (currentPage + 1) % pages.length;
+    showPage();
+}
+
+function prevPage() {
+    currentPage = (currentPage - 1 + pages.length) % pages.length;
+    showPage();
+}
+
+// ====================== FUNCIONES DE BOTONES ======================
+
+// MOVIMIENTO
+function setSpeed(speed) {
+    console.log(`Velocidad cambiada a: ${speed}`);
+    alert(`Velocidad puesta en ${speed}`);
+    // Ejemplo: if (player) player.speed = speed;
+}
+
+function toggleFly() {
+    isFlying = !isFlying;
+    console.log("Fly:", isFlying);
+    alert(isFlying ? "✅ Fly ACTIVADO" : "❌ Fly DESACTIVADO");
+    // if (player) player.canFly = isFlying;
+}
+
+function teleportToMouse() {
+    alert("🖱️ Modo TP activado. Haz clic donde quieras ir.");
+    // Aquí puedes agregar event listener temporal para clic en el canvas
+}
+
+function superJump() {
+    console.log("Super Salto activado");
+    alert("🚀 Super Salto activado (salto muy alto)");
+    // if (player) player.jumpPower = 100;
+}
+
+function toggleNoclip() {
+    isNoclip = !isNoclip;
+    console.log("Noclip:", isNoclip);
+    alert(isNoclip ? "✅ Noclip ACTIVADO" : "❌ Noclip DESACTIVADO");
+}
+
+function resetGravity() {
+    console.log("Gravedad restaurada");
+    alert("🌍 Gravedad normal restaurada");
+}
+
+// PERSONAJE
+function heal() {
+    console.log("Jugador curado");
+    alert("❤️ Te has curado completamente");
+}
+
+function bigHead() {
+    console.log("Cabeza Grande");
+    alert("🗣️ Cabeza Grande activada");
+}
+
+function smallHead() {
+    console.log("Cabeza Pequeña");
+    alert("🗣️ Cabeza Pequeña activada");
+}
+
+function giveSword() {
+    console.log("Espada dada");
+    alert("⚔️ Has recibido una espada");
+}
+
+function toggleInvisible() {
+    isInvisible = !isInvisible;
+    console.log("Invisible:", isInvisible);
+    alert(isInvisible ? "👻 Invisible ACTIVADO" : "👤 Invisible DESACTIVADO");
+}
+
+function ragdoll() {
+    console.log("Ragdoll activado");
+    alert("💀 Ragdoll activado");
+}
+
+// Iniciar
+showPage();
+</script>
+
+</body>
+</html>
